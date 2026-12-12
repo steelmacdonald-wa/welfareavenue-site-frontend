@@ -249,6 +249,25 @@
         });
       }).catch(function () { /* the logo stays */ });
   })();
+  /* wave373 (Steel, 12/12/26): a LinkedIn link beside a team or board member's name, when they added their profile in the Hub.
+     First name and the profile address only (www_team_links); only linkedin.com/in/ addresses are linked. */
+  (function () {
+    var lis = document.querySelectorAll('ul.team li'); if (!lis.length || !SUPA || !KEY) return;
+    fetch(SUPA + '/rest/v1/rpc/www_team_links', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: '{}' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        var ok = /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9%_-]{2,100}\/?$/, map = {};
+        (rows || []).forEach(function (x) { if (x && x.first_name && ok.test(x.linkedin || '')) map[x.first_name] = x.linkedin; });
+        Array.prototype.forEach.call(lis, function (li) {
+          var nm = li.querySelector('.nm'); if (!nm || li.querySelector('.li')) return;
+          var first = (nm.textContent || '').trim().split(/\s+/)[0], url = map[first.toLowerCase()]; if (!url) return;
+          var p = document.createElement('p'); p.className = 'li';
+          var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'LinkedIn';
+          a.setAttribute('aria-label', 'LinkedIn, ' + first);
+          p.appendChild(a); nm.parentNode.appendChild(p);
+        });
+      }).catch(function () { /* no links, the page stays as it is */ });
+  })();
 })();
 /* wave233 (Steel, 12/10/26): the home hero slideshow. One way to get involved per slide; photos load one slide ahead, the video
    only when its slide is next (never with reduced motion or Save-Data). Pauses on hover, on focus, in a background tab and with
