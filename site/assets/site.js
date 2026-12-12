@@ -259,7 +259,7 @@
         var ok = /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9%_-]{2,100}\/?$/, map = {};
         (rows || []).forEach(function (x) { if (x && x.first_name && ok.test(x.linkedin || '')) map[x.first_name] = x.linkedin; });
         Array.prototype.forEach.call(lis, function (li) {
-          var nm = li.querySelector('.nm'); if (!nm || li.querySelector('.li')) return;
+          var nm = li.querySelector('.nm'); if (!nm || nm.parentNode.querySelector(':scope > .li')) return;
           var first = (nm.textContent || '').trim().split(/\s+/)[0], url = map[first.toLowerCase()]; if (!url) return;
           var p = document.createElement('p'); p.className = 'li';
           var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'LinkedIn';
