@@ -249,6 +249,25 @@
         });
       }).catch(function () { /* the logo stays */ });
   })();
+  /* wave374 (Steel, 12/12/26): the impact figures come from the Hub (www_impact_figures: the one record the Hub and the
+     website share), so a change there shows here without editing the pages. The numbers in the page stay as the fallback. */
+  (function () {
+    var els = document.querySelectorAll('[data-fig]'); if (!els.length || !SUPA || !KEY) return;
+    var lang = document.documentElement.lang === 'fr' ? 'fr-CA' : 'en-CA';
+    fetch(SUPA + '/rest/v1/rpc/www_impact_figures', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: '{}' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (f) {
+        if (!f) return;
+        Array.prototype.forEach.call(els, function (el) {
+          var v = Number(f[el.getAttribute('data-fig')]); if (!isFinite(v) || v <= 0) return;
+          var out; try { out = Math.floor(v).toLocaleString(lang) + '+'; } catch (e) { out = Math.floor(v) + '+'; }
+          var was = el.getAttribute('data-fig-live') || el.getAttribute('data-fig-page') || el.textContent;
+          if (!el.getAttribute('data-fig-page')) el.setAttribute('data-fig-page', el.textContent);
+          el.setAttribute('data-fig-live', out);
+          if (el.textContent === was) el.textContent = out;
+        });
+      }).catch(function () { /* the numbers in the page stay */ });
+  })();
   /* wave373 (Steel, 12/12/26): a LinkedIn link beside a team or board member's name, when they added their profile in the Hub.
      First name and the profile address only (www_team_links); only linkedin.com/in/ addresses are linked. */
   (function () {
@@ -439,7 +458,8 @@
     function tick(now) {
       if (!t0) t0 = now;
       var t = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - t, 3);
-      el.textContent = t < 1 ? fmt(Math.round(N * e)) : text;
+      var live = el.getAttribute('data-fig-live'), NN = live ? (+live.replace(/[^0-9]/g, '') || N) : N;
+      el.textContent = t < 1 ? fmt(Math.round(NN * e)) : (live || text);
       if (t < 1) window.requestAnimationFrame(tick);
     }
     function start() { if (done) return; done = true; el.textContent = fmt(0); window.requestAnimationFrame(tick); }
