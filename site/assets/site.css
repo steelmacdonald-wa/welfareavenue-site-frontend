@@ -454,6 +454,10 @@ details.more>.in{padding:0 22px 22px}
 .team.lead .team.mini .nm{font-family:var(--bf);font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0}
 .team.lead .team.mini .rl{margin-top:0;font-size:13px;font-weight:400;color:var(--ink)}
 .team.lead .team.mini .sv{margin-top:2px;font-size:12px}
+.team.mini .bio,.tgroup>.team:not(.lead) .bio{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.team.mini .li,.tgroup>.team:not(.lead) .li{margin-top:6px}
+.team.mini .li a,.tgroup>.team:not(.lead) .li a{min-height:28px;padding:0 10px;font-size:12px}
+.team.lead .team.mini li{align-items:flex-start}
 @media (max-width:480px){.team.lead li{padding:18px;gap:14px}.team.lead .face{width:72px;height:72px}}
 @media (prefers-reduced-motion:reduce){.tm[open] .tm-in{animation:none}.tm summary,.tm summary::after{transition:none}}
 @media (prefers-reduced-motion:reduce){.team .li a{transition:none}.team .li a:active{transform:none}}
