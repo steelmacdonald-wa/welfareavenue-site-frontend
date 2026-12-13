@@ -326,6 +326,38 @@
         });
       }).catch(function () { /* no links, the page stays as it is */ });
   })();
+  /* wave377 (Steel, 12/12/26): each bio is the person's own, from the Hub ("Your bio and LinkedIn" in their profile menu;
+     www_team_bios: first name and bio). A bio saved there replaces the one written in the page, as plain text only. The
+     page's own bios stay when the Hub cannot be reached, and on the French pages, which keep their French text. */
+  (function () {
+    if (!document.querySelector('ul.team li') || !SUPA || !KEY || document.documentElement.lang === 'fr') return;
+    fetch(SUPA + '/rest/v1/rpc/www_team_bios', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: '{}' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        var keys = [], map = {};
+        (rows || []).forEach(function (x) {
+          var b = x && typeof x.bio === 'string' ? x.bio.replace(/\s+/g, ' ').trim().slice(0, 400) : '';
+          if (x && x.first_name && b) { map[x.first_name] = b; keys.push(x.first_name); }
+        });
+        if (!keys.length) return;
+        function find(f) {
+          if (map[f]) return map[f];
+          if (f.length < 4) return '';
+          for (var i = 0; i < keys.length; i++) { if (keys[i].length >= 4 && (keys[i].indexOf(f) === 0 || f.indexOf(keys[i]) === 0)) return map[keys[i]]; }
+          return '';
+        }
+        function fill() {
+          Array.prototype.forEach.call(document.querySelectorAll('ul.team li'), function (li) {
+            var nm = li.querySelector('.nm'); if (!nm) return;
+            var box = nm.parentNode, bio = find((nm.textContent || '').trim().split(/\s+/)[0].toLowerCase()); if (!bio) return;
+            var p = box.querySelector(':scope > .bio');
+            if (!p) { p = document.createElement('p'); p.className = 'bio'; box.insertBefore(p, box.querySelector(':scope > .li, :scope > details')); }
+            if (p.textContent !== bio) p.textContent = bio;
+          });
+        }
+        fill(); setTimeout(fill, 2500);
+      }).catch(function () { /* the bios in the page stay */ });
+  })();
 })();
 /* wave233 (Steel, 12/10/26): the home hero slideshow. One way to get involved per slide; photos load one slide ahead, the video
    only when its slide is next (never with reduced motion or Save-Data). Pauses on hover, on focus, in a background tab and with
