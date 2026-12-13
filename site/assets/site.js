@@ -327,7 +327,7 @@
       }).catch(function () { /* no links, the page stays as it is */ });
   })();
   /* wave377 (Steel, 12/12/26): each bio is the person's own, from the Hub ("Your bio and LinkedIn" in their profile menu;
-     www_team_bios: first name and bio). A bio saved there replaces the one written in the page, as plain text only. The
+     www_team_bios: first name and bio, only bios the Hub has read and passed). A bio saved there replaces the one in the page, as plain text. The
      page's own bios stay when the Hub cannot be reached, and on the French pages, which keep their French text. */
   (function () {
     if (!document.querySelector('ul.team li') || !SUPA || !KEY || document.documentElement.lang === 'fr') return;
