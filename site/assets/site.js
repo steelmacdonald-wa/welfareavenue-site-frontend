@@ -249,6 +249,45 @@
         });
       }).catch(function () { /* the logo stays */ });
   })();
+  /* wave374 (Steel, 12/12/26): the team lists follow the Hub's roster (www_team_roster: team, first name, role, photo). Someone
+     who has left the Hub's roster is hidden, someone new is added to their team, and each count says how many are shown.
+     The page's own lists stay as they are when the Hub cannot be reached or answers with fewer than ten people. */
+  (function () {
+    var uls = document.querySelectorAll('ul.team[data-team]'); if (!uls.length || !SUPA || !KEY) return;
+    var fr = document.documentElement.lang === 'fr';
+    var OK = /^https:\/\/zwnmulmnvopclzcvytce\.supabase\.co\/storage\/v1\/object\/public\/avatars\//;
+    function first(t) { return String(t || '').trim().split(/[\s(]+/)[0].toLowerCase(); }
+    function same(a, b) { return !!a && !!b && (a === b || (a.length >= 3 && b.length >= 3 && (a.indexOf(b) === 0 || b.indexOf(a) === 0))); }
+    fetch(SUPA + '/rest/v1/rpc/www_team_roster', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: '{}' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        if (!rows || rows.length < 10) return;
+        var leaders = Array.prototype.map.call(document.querySelectorAll('ul.team.lead > li > div > .nm'), function (n) { return first(n.textContent); });
+        Array.prototype.forEach.call(uls, function (ul) {
+          var mine = rows.filter(function (x) { return x && x.team === ul.getAttribute('data-team') && x.first_name; }), used = [];
+          Array.prototype.forEach.call(ul.children, function (li) {
+            var nm = li.querySelector('.nm'); if (!nm) return;
+            var a = first(nm.textContent), hit = -1;
+            mine.forEach(function (x, i) { if (hit < 0 && used.indexOf(i) < 0 && same(a, first(x.first_name))) hit = i; });
+            if (hit < 0) li.hidden = true; else used.push(hit);
+          });
+          mine.forEach(function (x, i) {
+            if (used.indexOf(i) >= 0) return;
+            var f = first(x.first_name); if (leaders.some(function (l) { return same(l, f); })) return;
+            var li = document.createElement('li'), img = document.createElement('img'), box = document.createElement('div'), nm = document.createElement('p');
+            img.className = 'face'; img.alt = ''; img.width = 96; img.height = 96; img.decoding = 'async';
+            img.src = OK.test(x.photo || '') ? x.photo : '/assets/face-logo.svg';
+            nm.className = 'nm'; nm.textContent = String(x.first_name).trim(); box.appendChild(nm);
+            if (!fr && x.title) { var rl = document.createElement('p'); rl.className = 'rl'; rl.textContent = String(x.title); box.appendChild(rl); }
+            li.appendChild(img); li.appendChild(box); ul.appendChild(li);
+          });
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('details.tm'), function (d) {
+          var n = d.querySelectorAll('ul.team[data-team] > li:not([hidden])').length, out = d.querySelector('.tm-n');
+          if (out && n) out.textContent = n + (fr ? (n === 1 ? ' personne' : ' personnes') : (n === 1 ? ' person' : ' people'));
+        });
+      }).catch(function () { /* the page's own lists stay */ });
+  })();
   /* wave374 (Steel, 12/12/26): the impact figures come from the Hub (www_impact_figures: the one record the Hub and the
      website share), so a change there shows here without editing the pages. The numbers in the page stay as the fallback. */
   (function () {
