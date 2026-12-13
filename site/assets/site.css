@@ -412,6 +412,7 @@ details.more>.in{padding:0 22px 22px}
 .tgroup h3{font-size:24px;margin:0 0 18px}
 .team{display:grid;gap:20px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));list-style:none;margin:0;padding:0}
 .team li{display:flex;gap:14px;align-items:center}
+.team li[hidden]{display:none}
 .face{width:72px;height:72px;border-radius:50%;flex:none;object-fit:cover;background:var(--grey)}
 .ini{display:flex;align-items:center;justify-content:center;font-family:var(--hf);font-weight:600;font-size:30px;line-height:1}
 .ini.c0{background:var(--green);color:var(--white)}
@@ -420,6 +421,53 @@ details.more>.in{padding:0 22px 22px}
 .team .nm{font-weight:700;margin:0;color:var(--green);line-height:1.3}
 .team .rl{margin:2px 0 0;font-size:15px;line-height:1.35}
 .team .sv{margin:4px 0 0;font-size:13px;color:var(--muted)}
+/* leadership and board cards: a photo, the role, a short bio and a LinkedIn link.
+   Hierarchy from weight, size and leading together; the link answers the press at once. */
+/* cards share each row evenly and stand the same height; a card whose teams are open takes the whole row
+   and lays its people out in columns, so opening one never leaves an empty column beside it */
+.team.lead{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.team.lead>li{flex:1 1 340px;min-width:0;max-width:100%;align-content:space-between}
+.team.lead>li:has(>.tm[open]){flex-basis:100%}
+.team.lead>li:has(>.tm[open])>div{max-width:720px}
+.team.lead>li:has(>.tm[open]) .team.mini{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px 28px}
+.team.lead li{align-items:flex-start;gap:18px;padding:22px;background:var(--cream);border:1px solid var(--line);border-radius:18px}
+.team.lead .face{width:88px;height:88px}
+.team.lead .nm{font-family:var(--hf);font-size:24px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.team.lead .rl{margin-top:4px;font-weight:600;color:var(--ink)}
+.team .bio{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--ink)}
+.team .li{margin:12px 0 0;font-size:13px}
+.team .li a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--green);color:var(--white);font-weight:700;text-decoration:none;transition:transform .1s ease-out,background-color .15s ease-out}
+.team .li a:hover{background:var(--deep)}
+.team .li a:active{transform:scale(.97)}
+.team .li a:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+/* a co-executive director's teams open inside their card (a native details element, no script) */
+.team.lead li{flex-wrap:wrap}
+.team.lead li>div{flex:1 1 0;min-width:0}
+.tm{flex:1 0 100%;margin-top:4px;border-top:1px solid var(--line)}
+.tm summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;margin:6px -8px 0;padding:0 8px;border-radius:10px;font-weight:700;color:var(--green);transition:background-color .1s ease-out}
+.tm summary::-webkit-details-marker{display:none}
+.tm summary:hover,.tm summary:active{background:var(--sand)}
+.tm summary:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.tm .tm-n{margin-left:auto;font-weight:400;font-size:13px;color:var(--muted)}
+.tm summary::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 4px 2px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);transition:transform .2s ease-out}
+.tm[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.tm[open] .tm-in{animation:tm-in .25s ease-out}
+@keyframes tm-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tm h4{margin:16px 0 10px;font-family:var(--bf);font-size:13px;font-weight:700;color:var(--muted)}
+.team.mini{grid-template-columns:1fr;gap:12px;padding-bottom:4px}
+.team.lead .team.mini li{flex-wrap:nowrap;align-items:center;gap:12px;padding:0;background:none;border:0;border-radius:0}
+.team.lead .team.mini .face{width:44px;height:44px}
+.team.lead .team.mini .ini{font-size:20px}
+.team.lead .team.mini .nm{font-family:var(--bf);font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0}
+.team.lead .team.mini .rl{margin-top:0;font-size:13px;font-weight:400;color:var(--ink)}
+.team.lead .team.mini .sv{margin-top:2px;font-size:12px}
+.team.mini .bio,.tgroup>.team:not(.lead) .bio{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.team.mini .li,.tgroup>.team:not(.lead) .li{margin-top:6px}
+.team.mini .li a,.tgroup>.team:not(.lead) .li a{min-height:28px;padding:0 10px;font-size:12px}
+.team.lead .team.mini li{align-items:flex-start}
+@media (max-width:480px){.team.lead li{padding:18px;gap:14px}.team.lead .face{width:72px;height:72px}}
+@media (prefers-reduced-motion:reduce){.tm[open] .tm-in{animation:none}.tm summary,.tm summary::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.team .li a{transition:none}.team .li a:active{transform:none}}
 
 /* Fundraisers coming up */
 .fundnext{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));list-style:none;margin:0;padding:0}

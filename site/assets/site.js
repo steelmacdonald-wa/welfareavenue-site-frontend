@@ -249,6 +249,115 @@
         });
       }).catch(function () { /* the logo stays */ });
   })();
+  /* wave374 (Steel, 12/12/26): the team lists follow the Hub's roster (www_team_roster: team, first name, role, photo). Someone
+     who has left the Hub's roster is hidden, someone new is added to their team, and each count says how many are shown.
+     The page's own lists stay as they are when the Hub cannot be reached or answers with fewer than ten people. */
+  (function () {
+    var uls = document.querySelectorAll('ul.team[data-team]'); if (!uls.length || !SUPA || !KEY) return;
+    var fr = document.documentElement.lang === 'fr';
+    var OK = /^https:\/\/zwnmulmnvopclzcvytce\.supabase\.co\/storage\/v1\/object\/public\/avatars\//;
+    function first(t) { return String(t || '').trim().split(/[\s(]+/)[0].toLowerCase(); }
+    function same(a, b) { return !!a && !!b && (a === b || (a.length >= 3 && b.length >= 3 && (a.indexOf(b) === 0 || b.indexOf(a) === 0))); }
+    fetch(SUPA + '/rest/v1/rpc/www_team_roster', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: '{}' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        if (!rows || rows.length < 10) return;
+        var leaders = Array.prototype.map.call(document.querySelectorAll('ul.team.lead > li > div > .nm'), function (n) { return first(n.textContent); });
+        Array.prototype.forEach.call(uls, function (ul) {
+          var mine = rows.filter(function (x) { return x && x.team === ul.getAttribute('data-team') && x.first_name; }), used = [];
+          Array.prototype.forEach.call(ul.children, function (li) {
+            var nm = li.querySelector('.nm'); if (!nm) return;
+            var a = first(nm.textContent), hit = -1;
+            mine.forEach(function (x, i) { if (hit < 0 && used.indexOf(i) < 0 && same(a, first(x.first_name))) hit = i; });
+            if (hit < 0) li.hidden = true; else used.push(hit);
+          });
+          mine.forEach(function (x, i) {
+            if (used.indexOf(i) >= 0) return;
+            var f = first(x.first_name); if (leaders.some(function (l) { return same(l, f); })) return;
+            var li = document.createElement('li'), img = document.createElement('img'), box = document.createElement('div'), nm = document.createElement('p');
+            img.className = 'face'; img.alt = ''; img.width = 96; img.height = 96; img.decoding = 'async';
+            img.src = OK.test(x.photo || '') ? x.photo : '/assets/face-logo.svg';
+            nm.className = 'nm'; nm.textContent = String(x.first_name).trim(); box.appendChild(nm);
+            if (!fr && x.title) { var rl = document.createElement('p'); rl.className = 'rl'; rl.textContent = String(x.title); box.appendChild(rl); }
+            li.appendChild(img); li.appendChild(box); ul.appendChild(li);
+          });
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('details.tm'), function (d) {
+          var n = d.querySelectorAll('ul.team[data-team] > li:not([hidden])').length, out = d.querySelector('.tm-n');
+          if (out && n) out.textContent = n + (fr ? (n === 1 ? ' personne' : ' personnes') : (n === 1 ? ' person' : ' people'));
+        });
+      }).catch(function () { /* the page's own lists stay */ });
+  })();
+  /* wave374 (Steel, 12/12/26): the impact figures come from the Hub (www_impact_figures: the one record the Hub and the
+     website share), so a change there shows here without editing the pages. The numbers in the page stay as the fallback. */
+  (function () {
+    var els = document.querySelectorAll('[data-fig]'); if (!els.length || !SUPA || !KEY) return;
+    var lang = document.documentElement.lang === 'fr' ? 'fr-CA' : 'en-CA';
+    fetch(SUPA + '/rest/v1/rpc/www_impact_figures', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: '{}' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (f) {
+        if (!f) return;
+        Array.prototype.forEach.call(els, function (el) {
+          var v = Number(f[el.getAttribute('data-fig')]); if (!isFinite(v) || v <= 0) return;
+          var out; try { out = Math.floor(v).toLocaleString(lang) + '+'; } catch (e) { out = Math.floor(v) + '+'; }
+          var was = el.getAttribute('data-fig-live') || el.getAttribute('data-fig-page') || el.textContent;
+          if (!el.getAttribute('data-fig-page')) el.setAttribute('data-fig-page', el.textContent);
+          el.setAttribute('data-fig-live', out);
+          if (el.textContent === was) el.textContent = out;
+        });
+      }).catch(function () { /* the numbers in the page stay */ });
+  })();
+  /* wave373 (Steel, 12/12/26): a LinkedIn link beside a team or board member's name, when they added their profile in the Hub.
+     First name and the profile address only (www_team_links); only linkedin.com/in/ addresses are linked. */
+  (function () {
+    var lis = document.querySelectorAll('ul.team li'); if (!lis.length || !SUPA || !KEY) return;
+    fetch(SUPA + '/rest/v1/rpc/www_team_links', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: '{}' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        var ok = /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9%_-]{2,100}\/?$/, map = {};
+        (rows || []).forEach(function (x) { if (x && x.first_name && ok.test(x.linkedin || '')) map[x.first_name] = x.linkedin; });
+        Array.prototype.forEach.call(lis, function (li) {
+          var nm = li.querySelector('.nm'); if (!nm || nm.parentNode.querySelector(':scope > .li')) return;
+          var first = (nm.textContent || '').trim().split(/\s+/)[0], url = map[first.toLowerCase()]; if (!url) return;
+          var p = document.createElement('p'); p.className = 'li';
+          var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'LinkedIn';
+          a.setAttribute('aria-label', 'LinkedIn, ' + first);
+          p.appendChild(a); nm.parentNode.appendChild(p);
+        });
+      }).catch(function () { /* no links, the page stays as it is */ });
+  })();
+  /* wave377 (Steel, 12/12/26): each bio is the person's own, from the Hub ("Your bio and LinkedIn" in their profile menu;
+     www_team_bios: first name and bio, only bios the Hub has read and passed). A bio saved there replaces the one in the page, as plain text. The
+     page's own bios stay when the Hub cannot be reached, and on the French pages, which keep their French text. */
+  (function () {
+    if (!document.querySelector('ul.team li') || !SUPA || !KEY || document.documentElement.lang === 'fr') return;
+    fetch(SUPA + '/rest/v1/rpc/www_team_bios', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: '{}' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        var keys = [], map = {};
+        (rows || []).forEach(function (x) {
+          var b = x && typeof x.bio === 'string' ? x.bio.replace(/\s+/g, ' ').trim().slice(0, 400) : '';
+          if (x && x.first_name && b) { map[x.first_name] = b; keys.push(x.first_name); }
+        });
+        if (!keys.length) return;
+        function find(f) {
+          if (map[f]) return map[f];
+          if (f.length < 4) return '';
+          for (var i = 0; i < keys.length; i++) { if (keys[i].length >= 4 && (keys[i].indexOf(f) === 0 || f.indexOf(keys[i]) === 0)) return map[keys[i]]; }
+          return '';
+        }
+        function fill() {
+          Array.prototype.forEach.call(document.querySelectorAll('ul.team li'), function (li) {
+            var nm = li.querySelector('.nm'); if (!nm) return;
+            var box = nm.parentNode, bio = find((nm.textContent || '').trim().split(/\s+/)[0].toLowerCase()); if (!bio) return;
+            var p = box.querySelector(':scope > .bio');
+            if (!p) { p = document.createElement('p'); p.className = 'bio'; box.insertBefore(p, box.querySelector(':scope > .li, :scope > details')); }
+            if (p.textContent !== bio) p.textContent = bio;
+          });
+        }
+        fill(); setTimeout(fill, 2500);
+      }).catch(function () { /* the bios in the page stay */ });
+  })();
 })();
 /* wave233 (Steel, 12/10/26): the home hero slideshow. One way to get involved per slide; photos load one slide ahead, the video
    only when its slide is next (never with reduced motion or Save-Data). Pauses on hover, on focus, in a background tab and with
@@ -420,7 +529,8 @@
     function tick(now) {
       if (!t0) t0 = now;
       var t = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - t, 3);
-      el.textContent = t < 1 ? fmt(Math.round(N * e)) : text;
+      var live = el.getAttribute('data-fig-live'), NN = live ? (+live.replace(/[^0-9]/g, '') || N) : N;
+      el.textContent = t < 1 ? fmt(Math.round(NN * e)) : (live || text);
       if (t < 1) window.requestAnimationFrame(tick);
     }
     function start() { if (done) return; done = true; el.textContent = fmt(0); window.requestAnimationFrame(tick); }
