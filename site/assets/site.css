@@ -422,7 +422,13 @@ details.more>.in{padding:0 22px 22px}
 .team .sv{margin:4px 0 0;font-size:13px;color:var(--muted)}
 /* leadership and board cards: a photo, the role, a short bio and a LinkedIn link.
    Hierarchy from weight, size and leading together; the link answers the press at once. */
-.team.lead{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px;align-items:start}
+/* cards share each row evenly and stand the same height; a card whose teams are open takes the whole row
+   and lays its people out in columns, so opening one never leaves an empty column beside it */
+.team.lead{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.team.lead>li{flex:1 1 340px;min-width:0;max-width:100%;align-content:space-between}
+.team.lead>li:has(>.tm[open]){flex-basis:100%}
+.team.lead>li:has(>.tm[open])>div{max-width:720px}
+.team.lead>li:has(>.tm[open]) .team.mini{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px 28px}
 .team.lead li{align-items:flex-start;gap:18px;padding:22px;background:var(--cream);border:1px solid var(--line);border-radius:18px}
 .team.lead .face{width:88px;height:88px}
 .team.lead .nm{font-family:var(--hf);font-size:24px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
