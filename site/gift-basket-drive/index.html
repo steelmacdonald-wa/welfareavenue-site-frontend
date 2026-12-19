@@ -28,13 +28,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap">
-<link rel="preload" as="image" href="/img/2025-12-gift-baskets-the-crew-960.jpg" imagesrcset="/img/2025-12-gift-baskets-the-crew-480.jpg 480w, /img/2025-12-gift-baskets-the-crew-960.jpg 960w, /img/2025-12-gift-baskets-the-crew-1600.jpg 1600w" imagesizes="100vw">
+<link rel="preload" as="image" href="/img/2025-12-gift-baskets-the-crew-plate-960.jpg" imagesrcset="/img/2025-12-gift-baskets-the-crew-plate-960.jpg 960w, /img/2025-12-gift-baskets-the-crew-plate-1600.jpg 1600w" imagesizes="100vw">
 <link rel="stylesheet" href="/assets/site.css?v=e7bcebac">
 <link rel="stylesheet" href="/assets/drive.css?v=fb8a0be1">
+<link rel="stylesheet" href="/assets/scrollcraft.css?v=2f08c313">
+<link rel="stylesheet" href="/assets/story.css?v=8e508d95">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://welfareavenue.com/"},{"@type":"ListItem","position":2,"name":"Holiday Gift Basket Drive","item":"https://welfareavenue.com/gift-basket-drive/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en-CA","mainEntity":[{"@type":"Question","name":"What can I donate?","acceptedAnswer":{"@type":"Answer","text":"Clothing can be gently used. Hygiene essentials and toys must be brand new, so every gift feels like a gift."}},{"@type":"Question","name":"When do you collect donations?","acceptedAnswer":{"@type":"Answer","text":"We collect gifts, essentials and funds from mid-November to the end of November. Our gift-wrapping event follows in December, over one or two weekends; dates are coming soon."}},{"@type":"Question","name":"Where do the gifts go?","acceptedAnswer":{"@type":"Answer","text":"Our volunteers wrap everything and hand-deliver it before the holidays to guests at Montreal shelters and to young patients in hospital."}},{"@type":"Question","name":"How can I volunteer?","acceptedAnswer":{"@type":"Answer","text":"Join our gift-wrapping event in December. Sign up to help and we will send you the dates as soon as they are set."}},{"@type":"Question","name":"Can my company, school or group help?","acceptedAnswer":{"@type":"Answer","text":"Yes. Businesses donate products or wrapping supplies, or bring their team to wrap with us; schools and groups collect donations or wrap gifts. Write to us and we will find the right fit."}}]}</script>
 <script src="/assets/site.js?v=aa979903" defer></script><script src="/assets/analytics.js?v=aac491a0" defer></script>
 <script src="/assets/forms.js?v=3d7619c1" defer></script>
+<script src="/assets/scrollcraft.js?v=712aa96e" defer></script>
+<script src="/assets/story.js?v=2bae70d2" defer></script>
 <script src="/assets/drive.js?v=529dc374" defer></script>
 <script src="/assets/signin.js?v=1a2141be" defer></script>
 <script src="https://hub.welfareavenue.com/give/embed.js" async></script>
@@ -49,9 +53,234 @@
 <nav class="nav" id="nav" aria-label="Main"><div class="links"><a href="/">Home</a><div class="dd"><a class="dd-top" href="/volunteer/">Get involved</a><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-vol"><span class="sr">More ways to get involved</span><svg class="dd-ch" viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></button><div class="dd-menu" id="dd-vol"><a href="/gift-basket-drive/" aria-current="page"><svg class="dd-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="3.5" y="8.5" width="17" height="4"/><path d="M5 12.5v8h14v-8M12 8.5v12"/><path d="M12 8.5C10.5 5 6.5 4.3 6.5 6.9c0 1.6 3 1.6 5.5 1.6zM12 8.5c1.5-3.5 5.5-4.2 5.5-1.6 0 1.6-3 1.6-5.5 1.6z"/></g></svg><span><b>Holiday Gift Basket Drive</b><small>December 2026 · Aim: 6,000 gifts</small></span></a><a href="/volunteer/#montreal"><svg class="dd-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></g></svg><span><b>Volunteer in Montreal</b><small>Sunday servings downtown</small></span></a><a href="/toronto/"><svg class="dd-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></g></svg><span><b>Volunteer in Toronto</b><small>Monthly community cooking</small></span></a><a href="/volunteer/#groups"><svg class="dd-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3.4 2.4-5.5 5.5-5.5s5.5 2.1 5.5 5.5"/><path d="M15.5 5.3a2.8 2.8 0 0 1 0 5.4M17.5 14.3c1.9.6 3 2.4 3 5.2"/></g></svg><span><b>Collaborate with us</b><small>Schools, clubs and companies</small></span></a><a href="/join/"><svg class="dd-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></g></svg><span><b>Join our team</b><small>Open roles, a few hours a week</small></span></a></div></div><a href="/events/">Our activities</a><a href="/press/">Press</a><a href="/about/">About us</a><a class="lang" href="/fr/paniers-cadeaux/" hreflang="fr" lang="fr">Français</a></div><div class="side"><a href="/account/" data-acct-link hidden>My account<svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a><a href="/contact/">Contact<svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a><a href="/volunteer/#apply" data-signup>Sign up<svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></div></nav>
 </div></header>
 <main id="main">
-<section class="hero page"><div class="bg"><img src="/img/2025-12-gift-baskets-the-crew-960.jpg" srcset="/img/2025-12-gift-baskets-the-crew-480.jpg 480w, /img/2025-12-gift-baskets-the-crew-960.jpg 960w, /img/2025-12-gift-baskets-the-crew-1600.jpg 1600w" sizes="100vw" width="1600" height="1200" alt="About twenty volunteers hold up wrapped gifts behind tables in a bright room with city windows." fetchpriority="high"></div><div class="wrap"><p class="over">December 2026 · Montreal</p><h1>Holiday Gift Basket Drive</h1><p class="lede">Every December, our volunteers fill, wrap and hand-deliver holiday gifts across Montreal. This year, for our third drive, we’re aiming for 6,000 gifts. Come be part of it.</p><div class="btns"><a class="btn" href="https://hub.welfareavenue.com/give/?c=gift-basket-drive" data-wa-donate data-wa-campaign="gift-basket-drive">Give to the drive<svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a><a class="btn ghost" href="#ways">Ways to get involved<svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></div></div></section>
-<section class="band on-white" id="progress"><div class="wrap drp"><div class="drp-goal"><p class="over">Our goal this year</p><p class="drp-big" data-count>6,000</p><p>gifts, wrapped and hand-delivered across Montreal</p><p class="fine">Last year: more than 3,000 gifts. The year before: more than 1,500.</p><ol class="dgrow" aria-label="Gifts hand-delivered each year"><li class="dg-25"><span class="dg-y">2024</span><span class="dg-bar"><i></i></span><span class="dg-n">1,500+ gifts</span></li><li class="dg-50"><span class="dg-y">2025</span><span class="dg-bar"><i></i></span><span class="dg-n">3,000+ gifts</span></li><li class="dg-100 dg-goal"><span class="dg-y">2026</span><span class="dg-bar"><i></i></span><span class="dg-n">6,000, our goal</span></li></ol><div class="drp-gifts" data-dr-gifts="gift-basket-drive" hidden><p class="drp-gn"><b data-dr="gifts-n">0</b><span>gifts collected so far</span></p><div class="drp-bar" data-dr="gifts-bar" role="progressbar" aria-label="Gifts collected toward our goal" aria-valuemin="0" aria-valuemax="6000" aria-valuenow="0" hidden><span data-dr="gifts-fill"></span></div><p class="fine" data-dr="gifts-way" hidden></p></div></div><div class="drp-card" data-campaign="gift-basket-drive" aria-live="polite"><p class="over">So far this year</p><p class="drp-raised"><b data-dr="raised">$0</b><span>given to the drive</span></p><div class="drp-bar" data-dr="bar" role="progressbar" aria-label="Toward our goal" aria-valuemin="0" aria-valuemax="100" hidden><span data-dr="fill"></span></div><a class="btn" href="https://hub.welfareavenue.com/give/?c=gift-basket-drive" data-wa-donate data-wa-campaign="gift-basket-drive">Give to the drive<svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></div></div></section>
-<section class="band on-grey" id="about"><div class="wrap split"><div><p class="over">What the drive is</p><h2>A holiday tradition, three years in</h2><p>The Holiday Gift Basket Drive is our biggest moment of the year. Donations come in through November, then our volunteers gather in December to wrap everything and hand-deliver it before the holidays.</p><p>Cozy socks, warm hats, toys and care packages go to guests at Montreal shelters and to young patients in hospital, a small reminder that someone was thinking of them.</p><p>Since 2024, we’ve run the drive with our partners at Scattered: more than 1,500 gifts that first year, then more than 3,000 last year.</p></div><div class="pic"><img src="/img/2025-12-gift-baskets-delivery-960.jpg" srcset="/img/2025-12-gift-baskets-delivery-480.jpg 480w, /img/2025-12-gift-baskets-delivery-960.jpg 960w, /img/2025-12-gift-baskets-delivery-1600.jpg 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="1204" alt="Five volunteers stand with carts piled high with gift bags in a lobby." loading="lazy" decoding="async"></div></div></section>
+<div class="gs">
+  <!-- 1 · HERO: pin + three registered photo planes. The headline sits between the back plate and the volunteers. -->
+  <section class="gs-hero" data-sc-act="pin" data-sc-span="2.2" aria-labelledby="hero-title">
+    <div data-sc-stage>
+      <div class="gs-plane gs-plane--back"><img src="/img/2025-12-gift-baskets-the-crew-plate-960.jpg" srcset="/img/2025-12-gift-baskets-the-crew-plate-960.jpg 960w, /img/2025-12-gift-baskets-the-crew-plate-1600.jpg 1600w" sizes="100vw" width="1600" height="1200" alt="" fetchpriority="high"></div>
+      <div class="gs-tint" aria-hidden="true"></div>
+      <div class="gs-headline">
+        <p class="gs-wa-over"><span data-when="before">Holiday Gift Basket Drive · Montreal</span><span data-when="after">Holiday Gift Basket Drive · Delivered</span></p>
+        <h1 class="gs-wa-display" id="hero-title"><span>Wrapped by hand.</span><span>Delivered by hand.</span></h1>
+      </div>
+      <div class="gs-plane gs-plane--vol"><img src="/img/2025-12-gift-baskets-the-crew-group-960.webp" srcset="/img/2025-12-gift-baskets-the-crew-group-960.webp 960w, /img/2025-12-gift-baskets-the-crew-group-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="About twenty volunteers hold up wrapped gifts behind tables in a bright room with city windows."></div>
+      <div class="gs-plane gs-plane--table"><img src="/img/2025-12-gift-baskets-the-crew-table-960.webp" srcset="/img/2025-12-gift-baskets-the-crew-table-960.webp 960w, /img/2025-12-gift-baskets-the-crew-table-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt=""></div>
+      <div class="gs-beat">
+        <p>Every gift in the drive is wrapped by Welfare Avenue volunteers and carried, by hand, to people at Montreal shelters and young patients in hospital. <span class="gs-gold">Here is the path one of them takes.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 to 4 · THE JOURNEY. A drawn scene holds still beside the acts and plays
+       the run under the reader's hand: wrapped, piled, loaded, delivered. -->
+  <div class="gs-journey" id="about">
+    <div class="gs-run" aria-hidden="true">
+      <svg class="gs-run__svg" viewBox="0 40 720 310" preserveAspectRatio="xMidYMid meet">
+        <g class="gs-run__city"></g>
+        <g class="gs-run__world">
+          <path class="gs-run__ground" d="M-20 300 H2200"/>
+          <path class="gs-run__road" d="M-20 326 H2200"/>
+          <g class="gs-run__table">
+            <path d="M250 230 C320 229 400 231 470 229" class="gs-run__line"/>
+            <path d="M262 233 L266 300 M458 233 L454 300 M264 268 C330 266 390 268 456 266" class="gs-run__line gs-run__line--thin"/>
+          </g>
+          <g class="gs-run__items">
+            <!-- a toy, a book, colouring pencils, a workbook with a heart (Scattered's kind of gift), and a warm toque -->
+            <g class="gs-it" data-x="272">
+              <ellipse class="gs-f-gold" cx="0" cy="-14" rx="12" ry="14"/>
+              <circle class="gs-f-gold" cx="-8" cy="-43" r="4.5"/><circle class="gs-f-gold" cx="8" cy="-43" r="4.5"/>
+              <circle class="gs-f-gold" cx="0" cy="-34" r="10.5"/>
+              <circle cx="-3.6" cy="-35" r="1.5" class="gs-ink"/><circle cx="3.6" cy="-35" r="1.5" class="gs-ink"/>
+              <path d="M-3 -29.5 Q0 -27 3 -29.5" class="gs-ink-line"/>
+            </g>
+            <g class="gs-it" data-x="311">
+              <rect class="gs-f-purple" x="-13" y="-32" width="26" height="32" rx="2"/>
+              <path d="M-8 -32 V0 M-3 -24 H8 M-3 -18 H6" class="gs-cream-line"/>
+            </g>
+            <g class="gs-it" data-x="350">
+              <path class="gs-f-gold" d="M-7 -38 L-7 -14 L-3 -14 L-3 -38 L-5 -44 Z"/>
+              <path class="gs-f-cream" d="M-2 -42 L-2 -14 L2 -14 L2 -42 L0 -48 Z"/>
+              <path class="gs-f-gold" d="M3 -36 L3 -14 L7 -14 L7 -36 L5 -42 Z"/>
+              <path class="gs-f-purple" d="M-11 -18 L11 -18 L9 0 L-9 0 Z"/>
+            </g>
+            <g class="gs-it" data-x="390">
+              <rect class="gs-f-cream" x="-12" y="-31" width="24" height="31" rx="2"/>
+              <path class="gs-s-purple" d="M-7 -31 V0" stroke-width="2.4" fill="none"/>
+              <path class="gs-f-purple" d="M2.5 -10 C-6 -16 -3.5 -24 1 -21.5 C1.8 -21 2.2 -20.3 2.5 -19.6 C2.8 -20.3 3.2 -21 4 -21.5 C8.5 -24 11 -16 2.5 -10 Z"/>
+            </g>
+            <g class="gs-it" data-x="432">
+              <path class="gs-f-cream" d="M-15 -8 C-15 -30 15 -30 15 -8 Z"/>
+              <rect class="gs-f-purple" x="-16" y="-9" width="32" height="9" rx="2"/>
+              <circle class="gs-f-gold" cx="0" cy="-29" r="5.5"/>
+            </g>
+          </g>
+          <g class="gs-run__signs"></g>
+          <g class="gs-run__pile"></g>
+          <g class="gs-run__vols"></g>
+        </g>
+        <g class="gs-run__truck">
+          <g class="gs-run__bed"></g>
+          <path class="gs-run__body" d="M298 236 L472 236 L472 286 L298 286 Z"/>
+          <path class="gs-run__body" d="M470 286 L470 214 C470 200 477 192 491 192 L558 192 C570 192 577 197 583 207 L603 240 L646 246 C655 247 660 253 660 261 L660 286 Z"/>
+          <path class="gs-run__glass" d="M489 205 L554 205 C562 205 566 208 571 215 L586 239 L489 239 Z"/>
+          <path d="M528 205 V239" class="gs-run__pillar"/>
+          <path d="M493 254 H521 M493 261 H521 M493 268 H521" class="gs-run__ebars"/>
+          <circle class="gs-f-cream" cx="652" cy="257" r="4.5"/>
+          <path d="M296 286 H664" class="gs-run__pillar"/>
+          <g class="gs-run__wheel" data-cx="352"><circle cx="0" cy="0" r="22"/><circle cx="0" cy="0" r="8" class="gs-hub"/><path d="M-15 0 H15 M0 -15 V15" class="gs-spoke"/></g>
+          <g class="gs-run__wheel" data-cx="604"><circle cx="0" cy="0" r="22"/><circle cx="0" cy="0" r="8" class="gs-hub"/><path d="M-15 0 H15 M0 -15 V15" class="gs-spoke"/></g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="gs-journey__acts">
+      <!-- 2 · WRAPPED: flow. Scattered comes first, as our partner. -->
+      <section class="gs-stop gs-stop--wrapped" data-sc-act="flow" aria-labelledby="s-wrapped">
+        <div class="sc-stack" data-sc-in data-sc-stagger="70">
+          <h2 class="gs-wa-display" id="s-wrapped">It starts at a table</h2>
+          <p class="gs-wa-body">Volunteers sort what comes in, pack it and wrap it themselves. Clothing can be gently used. Toys and hygiene essentials are always brand new.</p>
+          <ul class="gs-contents" aria-label="What goes into a gift">
+            <li>Warm socks</li><li>Toques</li><li>Gloves</li><li>Hygiene kits</li><li>Books</li><li>Toys</li><li>Reading tools</li>
+          </ul>
+          <div class="gs-partner">
+            <span class="gs-partner__logo"><img src="/img/partners/scattered.png" width="600" height="424" alt="Scattered" loading="lazy"></span>
+            <p><span class="gs-partner__label">Our partner on the drive</span>Scattered uses art, education and care to support neurodivergent people. They bring the books, toys and reading tools, and we have run this drive together since 2024.</p>
+          </div>
+        </div>
+        <figure class="gs-hall">
+          <div class="gs-hall__frame" data-hall>
+            <img src="/img/2026-12-gift-baskets-wrapping-hall-poster-608.jpg" width="608" height="1080" alt="" loading="lazy">
+            <video muted playsinline preload="none" aria-label="The wrapping hall on Sunday, December 13: tables of volunteers wrapping, then stacks of finished gifts"
+                   data-src="/img/2026-12-gift-baskets-wrapping-hall-clip-608.mp4" data-src-mobile="/img/2026-12-gift-baskets-wrapping-hall-clip-406.mp4"></video>
+          </div>
+          <figcaption>The wrapping hall, Sunday, December 13.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 3 · LOADED: reveal -->
+      <section class="gs-stop gs-stop--delivered" data-sc-act="flow" aria-labelledby="s-delivered">
+        <div class="sc-stack" data-sc-in data-sc-stagger="70">
+          <h2 class="gs-wa-display" id="s-delivered">Then it goes out the door</h2>
+          <p class="gs-wa-body">No courier, no warehouse. The same volunteers who wrapped the gifts load them up and carry them across Montreal, to shelters and to hospitals.</p>
+        </div>
+        <figure class="gs-photo">
+          <div data-sc-reveal="up" data-sc-reveal-at="0.12 0.42">
+            <img src="/img/2025-12-gift-baskets-delivery-960.jpg" srcset="/img/2025-12-gift-baskets-delivery-480.jpg 480w, /img/2025-12-gift-baskets-delivery-960.jpg 960w, /img/2025-12-gift-baskets-delivery-1600.jpg 1600w" sizes="(min-width: 761px) 45vw, 90vw" width="1600" height="1204" loading="lazy"
+                 alt="Five volunteers stand with carts piled high with gift bags in a lobby.">
+          </div>
+          <figcaption>Gift bags for young patients, dropped off at the MUHC Foundation last December.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 4 · IT ARRIVES: kinetic, then the stops light up as the truck reaches them. Words and logos only: no photos of the people who receive gifts. -->
+      <section class="gs-stop gs-stop--arrives" data-sc-act="flow" aria-labelledby="s-arrives">
+        <h2 class="gs-sr" id="s-arrives">Where it arrives</h2>
+        <p class="gs-arrives__lines" data-sc-cue="0.1 0.9" data-sc-kinetic="lines">A warm toque for a guest at a shelter.</p>
+        <p class="gs-arrives__lines" data-sc-cue="0.16 0.9" data-sc-kinetic="lines">A book for a kid spending the holidays in hospital.</p>
+        <p class="gs-wa-body gs-arrives__note" data-sc-cue="0.22 0.9">Last winter that meant 446 baskets for six Montreal shelters, and gifts for young patients on top.</p>
+        <div class="gs-where">
+          <h3 class="gs-wa-over gs-where__head"><span data-when="before">Where this year’s gifts go</span><span data-when="after">Where this year’s gifts went</span></h3>
+          <p class="gs-where__group">Shelters <span>· the December 20 run</span></p>
+          <ul class="gs-where__list">
+            <li data-stop="0"><span class="gs-where__logo"><img src="/img/partners/chez-doris.png" width="269" height="268" alt="" loading="lazy"></span><span class="gs-where__name">Chez Doris</span></li>
+            <li data-stop="1"><span class="gs-where__logo"><img src="/img/partners/open-door.png" width="900" height="157" alt="" loading="lazy"></span><span class="gs-where__name">The Open Door</span></li>
+            <li data-stop="2"><span class="gs-where__logo"><img src="/img/partners/logifem.png" width="672" height="196" alt="" loading="lazy"></span><span class="gs-where__name">Logifem</span></li>
+            <li data-stop="3"><span class="gs-where__logo"><img src="/img/partners/st-michaels-mission.png" width="720" height="253" alt="" loading="lazy"></span><span class="gs-where__name">St. Michael’s Mission</span></li>
+          </ul>
+          <p class="gs-where__group">Hospitals <span>· wrapped December 13</span></p>
+          <ul class="gs-where__list">
+            <li data-stop="4"><span class="gs-where__logo"><img src="/img/partners/montreal-childrens-hospital.png" width="898" height="182" alt="" loading="lazy"></span><span class="gs-where__name">Montreal Children’s Hospital</span></li>
+            <li data-stop="5"><span class="gs-where__logo"><img src="/img/partners/muhc.png" width="839" height="138" alt="" loading="lazy"></span><span class="gs-where__name">Cedars Cancer Centre at the Glen</span></li>
+            <li data-stop="6"><span class="gs-where__logo"><img src="/img/partners/douglas.png" width="600" height="300" alt="" loading="lazy"></span><span class="gs-where__name">Douglas Mental Health University Institute</span></li>
+          </ul>
+          <p class="gs-small gs-where__past">Last winter, gifts also went to Resilience Montreal and Mission Bon Accueil.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 5 · THE PATH GETS LONGER: pin + count. The peak. -->
+  <section class="gs-peak" id="progress" data-sc-act="pin" data-sc-span="2.4" aria-labelledby="s-peak">
+    <div data-sc-stage>
+      <div class="gs-peak__inner">
+       <div class="gs-peak__left">
+        <h2 class="gs-wa-display" id="s-peak" data-sc-cue="0 1 0 0">The path gets longer</h2>
+
+        <div class="gs-year gs-year--past gs-year--y24">
+          <div class="gs-year__label">2024</div>
+          <div class="gs-year__track"><div class="gs-year__line"></div>
+            <p class="gs-year__num"><span data-sc-count="0 1,500" data-sc-count-at="0.08 0.24">0</span><small>gifts</small></p></div>
+        </div>
+        <div class="gs-year gs-year--past gs-year--y25">
+          <div class="gs-year__label">2025</div>
+          <div class="gs-year__track"><div class="gs-year__line"></div>
+            <p class="gs-year__num"><span data-sc-count="0 3,000" data-sc-count-at="0.24 0.42">0</span><small>gifts</small></p></div>
+        </div>
+        <div class="gs-year gs-year--now gs-year--y26">
+          <div class="gs-year__label">2026</div>
+          <div class="gs-year__track"><div class="gs-year__line"></div>
+            <p class="gs-year__num"><span data-sc-count="0 3,100" data-sc-count-at="0.42 0.62" data-final>0</span><small data-when="before">so far</small><small data-when="after">delivered</small></p>
+            <div class="gs-landed" aria-hidden="true"><svg viewBox="0 0 80 80"><use href="#gift"/></svg></div>
+          </div>
+        </div>
+
+        <p class="gs-wa-display gs-peak__line" data-sc-cue="0.68 1 0.12 0">
+          <span data-when="before">Already more than last year. <span class="gs-gold">One run to go.</span></span>
+          <span data-when="after">More than last year. <span class="gs-gold">All of it by hand.</span></span>
+        </p>
+       </div>
+        <figure class="gs-crew">
+          <div data-sc-reveal="up" data-sc-reveal-at="0.56 0.8">
+            <img src="/img/2026-12-gift-baskets-wrapping-day-960.jpg" srcset="/img/2026-12-gift-baskets-wrapping-day-960.jpg 960w, /img/2026-12-gift-baskets-wrapping-day-1600.jpg 1600w" sizes="(min-width: 761px) 40vw, 90vw" width="1600" height="1201" loading="lazy"
+                 alt="A large group of volunteers of all ages in Santa hats and reindeer antlers, smiling among bags of wrapped gifts">
+          </div>
+          <figcaption data-sc-cue="0.72 1 0.1 0">Wrapping day, Sunday, December 13, 2026.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · THE TAG: flow, the last element. Holds. -->
+  <section class="gs-close" id="give" data-sc-act="flow" aria-labelledby="s-give">
+    <div class="gs-close__grid">
+      <figure class="gs-gifted" data-sc-in>
+        <img src="/img/2026-12-gift-baskets-wrapped-and-ready-960.jpg" srcset="/img/2026-12-gift-baskets-wrapped-and-ready-480.jpg 480w, /img/2026-12-gift-baskets-wrapped-and-ready-960.jpg 960w" sizes="(min-width: 761px) 520px, 90vw" width="960" height="1280" loading="lazy"
+             alt="Three volunteers smiling beside a wall of gifts wrapped in snowflake paper, one holding a wrapped box">
+      <div class="gs-tag">
+        <span class="gs-tag__stamp" data-when="after">Delivered</span>
+        <p class="gs-tag__row"><span>To</span>Montreal</p>
+        <p class="gs-tag__row" data-when="before"><span>From</span>You</p>
+        <p class="gs-tag__row" data-when="after"><span>From</span>Everyone who gave</p>
+        <p class="gs-tag__row" data-when="before"><span>Last run</span>Sunday, Dec 20</p>
+        <p class="gs-tag__row" data-when="after"><span>Last run</span>Done, Dec 20</p>
+      </div>
+      </figure>
+      <div class="gs-ask sc-stack" data-sc-in data-sc-stagger="70">
+        <h2 class="gs-wa-display" id="s-give">
+          <span data-when="before">One more run. <span class="gs-gold">Put your name on it.</span></span>
+          <span data-when="after">Thank you, <span class="gs-gold">Montreal.</span></span>
+        </h2>
+        <p class="gs-wa-body" data-when="before">On Sunday, December 20, volunteers carry the last gifts of the year across the city. What you give this week goes with them.</p>
+        <p class="gs-wa-body" data-when="after">The last gifts went out by hand on Sunday, December 20. The drive comes back next December, and what you give now goes toward it.</p>
+        <p><a class="btn" href="https://hub.welfareavenue.com/give/?c=gift-basket-drive" data-wa-donate data-wa-campaign="gift-basket-drive">Give to the drive<svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></p>
+        <p class="gs-more"><a href="#ways">More ways to help: give items, wrap with us, or bring your team</a></p>
+        <p class="gs-small">Prefer Interac e-Transfer? Send it to <a href="mailto:info@welfareavenue.com">info@welfareavenue.com</a> and skip the processing fees. To give items or bring a group to wrap, write to the same address.</p>
+      </div>
+    </div>
+  </section>
+  <svg class="gs-defs" aria-hidden="true" focusable="false">
+    <symbol id="gift" viewBox="0 0 80 80">
+      <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path class="gs-f-green" d="M14 34.5 L66.5 33.2 L65.4 71.6 L15.6 72.4 Z"/>
+        <path class="gs-f-green" d="M10.6 24.8 L69.8 23.4 L70.4 34.6 L10.2 35.4 Z"/>
+        <path d="M40.2 24 L40.6 72"/>
+        <path d="M40 23.6 C33 10 20 10 22.4 17.6 C24.2 22.6 34 23 40 23.6 Z"/>
+        <path d="M40.4 23.6 C47 10.4 60 10.6 57.8 17.8 C56.2 22.4 46.4 23.2 40.4 23.6 Z"/>
+        <path d="M15 48 C 30 46.8, 50 47.6, 65.8 46.4" stroke-dasharray="1 7"/>
+      </g>
+    </symbol>
+  </svg>
+</div>
 <section class="band on-white drw" id="ways"><div class="wrap"><div class="ihead"><h2>Three ways to get involved</h2></div><ul class="ways"><li class="way" id="give-items"><p class="way-k"><svg class="dd-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="3.5" y="8.5" width="17" height="4"/><path d="M5 12.5v8h14v-8M12 8.5v12"/><path d="M12 8.5C10.5 5 6.5 4.3 6.5 6.9c0 1.6 3 1.6 5.5 1.6zM12 8.5c1.5-3.5 5.5-4.2 5.5-1.6 0 1.6-3 1.6-5.5 1.6z"/></g></svg><span>In kind</span></p><h3>Donate gifts and essentials</h3><p>Clothing can be gently used. Hygiene essentials and toys must be brand new, so every gift feels like a gift.</p><p class="fine">We’re collecting donations from mid-November to the end of November.</p><div data-wa-form="gift-drive-give" data-wa-popup="Tell us what you’re giving" data-wa-popup-id="give-items" data-wa-popup-bare="textlink" data-wa-popup-title="Donate gifts and essentials"><a class="textlink" href="mailto:info@welfareavenue.com?subject=Holiday%20Gift%20Basket%20Drive%3A%20donating%20items">Write to us to give items<svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></div></li><li class="way"><p class="way-k"><svg class="dd-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></g></svg><span>Online</span></p><h3>Make a donation</h3><p>Your gift goes straight to the Holiday Gift Basket Drive. It takes a minute, without leaving this page.</p><p class="fine">Secure payment through Stripe.</p><a class="textlink" href="https://hub.welfareavenue.com/give/?c=gift-basket-drive" data-wa-donate data-wa-campaign="gift-basket-drive">Give to the drive<svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></li><li class="way" id="wrap-with-us"><p class="way-k"><svg class="dd-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="6.5" cy="6.5" r="2.5"/><path d="M8.6 8 20 18M8.6 16 20 6"/></g></svg><span>Volunteer</span></p><h3>Wrap with us</h3><p>Join our gift-wrapping event in December: good music, good company and a lot of tape.</p><p class="fine">Dates are coming soon.</p><div data-wa-form="gift-drive-volunteer" data-wa-popup="Sign up to help" data-wa-popup-id="wrap-with-us" data-wa-popup-bare="textlink" data-wa-popup-title="Volunteer with the drive"><a class="textlink" href="/volunteer/">Volunteer with us<svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></div></li></ul></div></section>
 <section class="band on-cream gl" id="gift-ladder"><div class="wrap"><div class="gl-head"><img class="gl-heart" src="/assets/doodle-heart-gold.png" alt="" width="88" height="97" loading="lazy" decoding="async"><h2>What your gift provides</h2><p class="lede">Gifts to the drive become warm clothes, hygiene kits, books and toys, wrapped by our volunteers and hand-delivered across Montreal this December.</p></div><ul class="gtags" aria-label="What each amount provides"><li class="gt"><svg class="gt-str" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><path d="M20 60C20.5 47 9 41 8.5 28C8 14 25 7 31 16.5C36.5 25 25 33 19.5 25.5C15 19 21.5 6.5 34 2"/></svg><p class="gt-amt">$25</p><h3 class="gt-t" id="gt25-t">Warm feet for five</h3><p class="gt-d" id="gt25-d">Five pairs of warm winter socks for guests at Montreal shelters.</p><a class="gt-go" href="https://hub.welfareavenue.com/give/?c=gift-basket-drive&amp;a=25" data-wa-donate data-wa-campaign="gift-basket-drive" data-wa-amount="25" aria-describedby="gt25-t gt25-d"><span>Give <span class="gt-gm">$25</span></span><svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></li><li class="gt"><svg class="gt-str" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><path d="M20 60C20.5 47 9 41 8.5 28C8 14 25 7 31 16.5C36.5 25 25 33 19.5 25.5C15 19 21.5 6.5 34 2"/></svg><p class="gt-amt">$50</p><h3 class="gt-t" id="gt50-t">One full holiday basket</h3><p class="gt-d" id="gt50-d">Socks, a toque, gloves and a hygiene kit for one shelter guest, wrapped and hand-delivered.</p><a class="gt-go" href="https://hub.welfareavenue.com/give/?c=gift-basket-drive&amp;a=50" data-wa-donate data-wa-campaign="gift-basket-drive" data-wa-amount="50" aria-describedby="gt50-t gt50-d"><span>Give <span class="gt-gm">$50</span></span><svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></li><li class="gt"><svg class="gt-str" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><path d="M20 60C20.5 47 9 41 8.5 28C8 14 25 7 31 16.5C36.5 25 25 33 19.5 25.5C15 19 21.5 6.5 34 2"/></svg><p class="gt-amt">$100</p><h3 class="gt-t" id="gt100-t">Gifts for eight young patients</h3><p class="gt-d" id="gt100-d">A new book or a small toy for eight children in hospital this December.</p><a class="gt-go" href="https://hub.welfareavenue.com/give/?c=gift-basket-drive&amp;a=100" data-wa-donate data-wa-campaign="gift-basket-drive" data-wa-amount="100" aria-describedby="gt100-t gt100-d"><span>Give <span class="gt-gm">$100</span></span><svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></li><li class="gt"><svg class="gt-str" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><path d="M20 60C20.5 47 9 41 8.5 28C8 14 25 7 31 16.5C36.5 25 25 33 19.5 25.5C15 19 21.5 6.5 34 2"/></svg><p class="gt-amt">$250</p><h3 class="gt-t" id="gt250-t">Hygiene kits for twenty</h3><p class="gt-d" id="gt250-d">Toothbrush, toothpaste, soap, deodorant and shampoo for twenty people. Last year, it was what we had the least of.</p><a class="gt-go" href="https://hub.welfareavenue.com/give/?c=gift-basket-drive&amp;a=250" data-wa-donate data-wa-campaign="gift-basket-drive" data-wa-amount="250" aria-describedby="gt250-t gt250-d"><span>Give <span class="gt-gm">$250</span></span><svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></li><li class="gt"><svg class="gt-str" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><path d="M20 60C20.5 47 9 41 8.5 28C8 14 25 7 31 16.5C36.5 25 25 33 19.5 25.5C15 19 21.5 6.5 34 2"/></svg><p class="gt-amt">$500</p><h3 class="gt-t" id="gt500-t">Ten full holiday baskets</h3><p class="gt-d" id="gt500-d">Warm clothes and a hygiene kit for ten shelter guests, each basket wrapped and hand-delivered.</p><a class="gt-go" href="https://hub.welfareavenue.com/give/?c=gift-basket-drive&amp;a=500" data-wa-donate data-wa-campaign="gift-basket-drive" data-wa-amount="500" aria-describedby="gt500-t gt500-d"><span>Give <span class="gt-gm">$500</span></span><svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></li><li class="gt gt-top"><svg class="gt-str" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><path d="M20 60C20.5 47 9 41 8.5 28C8 14 25 7 31 16.5C36.5 25 25 33 19.5 25.5C15 19 21.5 6.5 34 2"/></svg><img class="gt-star" src="/assets/doodle-star-gold.png" alt="" width="72" height="77" loading="lazy" decoding="async"><p class="gt-amt">$1,000</p><h3 class="gt-t" id="gt1000-t">A whole shelter’s hygiene kits</h3><p class="gt-d" id="gt1000-d">Eighty kits: one for every guest at a shelter where we brought 80 baskets last year.</p><a class="gt-go" href="https://hub.welfareavenue.com/give/?c=gift-basket-drive&amp;a=1000" data-wa-donate data-wa-campaign="gift-basket-drive" data-wa-amount="1000" aria-describedby="gt1000-t gt1000-d"><span>Give <span class="gt-gm">$1,000</span></span><svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></li></ul><div class="gl-foot"><a class="textlink" href="https://hub.welfareavenue.com/give/?c=gift-basket-drive" data-wa-donate data-wa-campaign="gift-basket-drive">Or give the amount you choose<svg class="ar" viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a><p class="fine">Estimates from typical Canadian store prices for new items in 2026: about $5 for a pair of warm socks, $12 for a hygiene kit or for a child’s book or toy, and $40 to $50 for a full basket. Last year our volunteers packed 446 baskets for six Montreal shelters, from 46 to 100 each, and more for young patients in hospital. Every gift made on this page goes to the Holiday Gift Basket Drive.</p></div></div></section>
 <section class="band on-grey" id="timeline"><div class="wrap"><h2>How the season runs</h2><div class="dr-story mt2"><ol class="drt"><li class="is-on"><h3>Mid to end of November</h3><p>Donations of gifts, essentials and funds come in.</p><img class="dr-ph-m" src="/img/2025-12-gift-baskets-bags-960.jpg" srcset="/img/2025-12-gift-baskets-bags-480.jpg 480w, /img/2025-12-gift-baskets-bags-960.jpg 960w" sizes="(min-width: 900px) 40vw, 100vw" width="960" height="1707" alt="Brown paper gift bags filled with presents line a green table." loading="lazy" decoding="async"></li><li><h3>December</h3><p>Our gift-wrapping event, over one or two weekends. Dates are coming soon.</p><img class="dr-ph-m" src="/img/2025-12-gift-baskets-wrapping-960.jpg" srcset="/img/2025-12-gift-baskets-wrapping-480.jpg 480w, /img/2025-12-gift-baskets-wrapping-960.jpg 960w" sizes="(min-width: 900px) 40vw, 100vw" width="960" height="1280" alt="Volunteers sit on the floor wrapping gifts beside large windows and stacks of boxes." loading="lazy" decoding="async"></li><li><h3>Before the holidays</h3><p>Volunteers hand-deliver the gifts across Montreal.</p><img class="dr-ph-m" src="/img/2025-12-gift-baskets-delivery-960.jpg" srcset="/img/2025-12-gift-baskets-delivery-480.jpg 480w, /img/2025-12-gift-baskets-delivery-960.jpg 960w, /img/2025-12-gift-baskets-delivery-1600.jpg 1600w" sizes="(min-width: 900px) 40vw, 100vw" width="1600" height="1204" alt="Five volunteers stand with carts piled high with gift bags in a lobby." loading="lazy" decoding="async"></li></ol><div class="dr-photos" aria-hidden="true"><div class="dr-ph is-on"><img class="dr-ph-i" src="/img/2025-12-gift-baskets-bags-960.jpg" srcset="/img/2025-12-gift-baskets-bags-480.jpg 480w, /img/2025-12-gift-baskets-bags-960.jpg 960w" sizes="40vw" width="960" height="1707" alt="" loading="lazy" decoding="async"></div><div class="dr-ph"><img class="dr-ph-i" src="/img/2025-12-gift-baskets-wrapping-960.jpg" srcset="/img/2025-12-gift-baskets-wrapping-480.jpg 480w, /img/2025-12-gift-baskets-wrapping-960.jpg 960w" sizes="40vw" width="960" height="1280" alt="" loading="lazy" decoding="async"></div><div class="dr-ph"><img class="dr-ph-i" src="/img/2025-12-gift-baskets-delivery-960.jpg" srcset="/img/2025-12-gift-baskets-delivery-480.jpg 480w, /img/2025-12-gift-baskets-delivery-960.jpg 960w, /img/2025-12-gift-baskets-delivery-1600.jpg 1600w" sizes="40vw" width="1600" height="1204" alt="" loading="lazy" decoding="async"></div></div></div></div></section>

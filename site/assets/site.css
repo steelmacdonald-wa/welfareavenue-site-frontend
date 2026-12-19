@@ -803,3 +803,68 @@ dialog.signin::backdrop{background:rgba(16,63,57,.55)}
   .steps::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease-out)}
   .steps.rv-in::before{transform:none}
 }
+
+/* The impact report on the home page (16/12/26): page pictures in a row that scrolls sideways, buttons and a count from assets/report.js */
+.rp-head{max-width:46em;margin-bottom:40px}
+.rp-head .btns{margin-top:28px}
+.rp{position:relative}
+.rp-track{position:relative;list-style:none;margin:0;padding:0;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rp-track::-webkit-scrollbar{display:none}
+.rp-track:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.rp-page{flex:0 0 100%;scroll-snap-align:start}
+.rp-page a{display:block;border:1px solid rgba(255,255,255,.22)}
+.rp-page a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rp-page img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.rp-bar{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:22px}
+.rp-bar[hidden]{display:none}
+.rp-bar button{width:50px;height:50px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--white);border:1.5px solid var(--white);cursor:pointer;transition:background .15s,color .15s,transform .16s var(--ease-out)}
+.rp-bar button svg{width:18px;height:14px}
+.rp-bar button:hover:not([disabled]){background:var(--white);color:var(--green)}
+.rp-bar button:active:not([disabled]){transform:scale(.95)}
+.rp-bar button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rp-bar button[disabled]{opacity:.35;cursor:default}
+.rp-count{margin:0;min-width:5em;text-align:center;font-family:var(--hf);font-weight:600;font-size:22px;color:var(--white)}
+.rp-hint{margin:14px 0 0;text-align:center}
+@media (max-width:480px){.rp-bar{gap:16px}.rp-track{gap:10px}}
+
+/* Past events with partners (19/12/26): photo cards on the volunteer pages (.collabs) and a photo beside a list for Toronto (.tp).
+   The pictures open in the same viewer as the events page (data-full, site.js). */
+.lede.cb-lede{max-width:38em;margin:14px 0 36px}
+.collabs{list-style:none;margin:0;padding:0;display:grid;gap:28px 24px}
+@media (max-width:599px){.collabs{display:flex;gap:16px;margin:0 -16px;padding:4px 16px 14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 16px;-webkit-overflow-scrolling:touch}.cb{flex:0 0 84%;scroll-snap-align:start}}
+@media (min-width:600px){.collabs{grid-template-columns:repeat(2,1fr)}.cb.big{grid-column:1 / -1}}
+@media (min-width:900px){.collabs{grid-template-columns:repeat(6,1fr);gap:40px 28px}.cb{grid-column:span 2}.cb.big{grid-column:span 3}}
+.cb{display:flex;flex-direction:column}
+.cb button,.tp-f button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
+.cb button:focus-visible,.tp-f button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cb img,.tp-f img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .5s var(--ease-out)}
+@media (min-width:600px){.cb.big img{aspect-ratio:16/10}}
+.cb img.hi{object-position:50% 30%}
+@media (hover:hover){.cb button:hover img,.tp-f button:hover img{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.cb img,.tp-f img{transition:none}.cb button:hover img,.tp-f button:hover img{transform:none}}
+.cb-b{padding-top:16px}
+.cb-b h3{font-size:26px;line-height:1.1;margin:4px 0 8px}
+@media (min-width:600px){.cb.big .cb-b h3{font-size:34px}}
+.cb-b p{margin:0}
+.cb-d{font-size:14px;margin:0;color:var(--muted)}
+.on-dark .cb-d{color:var(--gold)}
+.cb-b .cb-k{margin-top:12px;font-family:var(--hf);font-weight:600;font-size:20px;line-height:1.1;color:var(--gold)}
+.cb-also{margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,255,.22)}
+.cb-also p{margin:0 0 12px;font-weight:700}
+.cb-also ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cb-also li{font-size:14px;line-height:1.2;padding:8px 12px;border:1px solid rgba(255,255,255,.4)}
+.tp{display:grid;gap:28px}
+.tp-in{margin-top:56px}
+.tp-h{margin:0}
+.tp-h .lede.cb-lede{margin-bottom:0}
+.tp-f{margin:0}
+.tp-f figcaption{padding-top:14px}
+.tp-f figcaption b,.tp-f figcaption span{display:block}
+.tp-l{list-style:none;margin:0;padding:0}
+.tp-l li{padding:18px 0;border-top:1px solid var(--line)}
+.tp-l li:first-child{border-top:0;padding-top:0}
+.on-dark .tp-l li{border-color:rgba(255,255,255,.22)}
+.tp-l h3,.tp-l h4{font-family:var(--hf);font-weight:600;font-size:24px;line-height:1.12;margin:4px 0 6px}
+.tp-l p{margin:0}
+.tp-a{justify-self:start}
+@media (min-width:900px){.tp{grid-template-columns:1fr 1fr;gap:36px 56px;align-items:start}.tp-h,.tp-a{grid-column:1 / -1}}
