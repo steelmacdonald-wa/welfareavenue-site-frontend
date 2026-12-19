@@ -249,42 +249,83 @@
         });
       }).catch(function () { /* the logo stays */ });
   })();
-  /* wave374 (Steel, 12/12/26): the team lists follow the Hub's roster (www_team_roster: team, first name, role, photo). Someone
-     who has left the Hub's roster is hidden, someone new is added to their team, and each count says how many are shown.
+  /* Steel, 19/12/26: the team section follows the Hub's org chart (www_team_chart: team, the co-executive director it sits
+     under, first name, title, photo; filled seats only, never an open position). Someone placed, moved or taken off the chart
+     changes here by themselves. data-who is the first name in the Hub; data-title is the Hub title the page's own wording was
+     written for: while it still matches, the page's wording stays; once the Hub title changes, the new title shows.
      The page's own lists stay as they are when the Hub cannot be reached or answers with fewer than ten people. */
   (function () {
-    var uls = document.querySelectorAll('ul.team[data-team]'); if (!uls.length || !SUPA || !KEY) return;
+    var sec = document.getElementById('team'); if (!sec || !sec.querySelector('ul.team[data-team]') || !SUPA || !KEY) return;
     var fr = document.documentElement.lang === 'fr';
     var OK = /^https:\/\/zwnmulmnvopclzcvytce\.supabase\.co\/storage\/v1\/object\/public\/avatars\//;
-    function first(t) { return String(t || '').trim().split(/[\s(]+/)[0].toLowerCase(); }
-    function same(a, b) { return !!a && !!b && (a === b || (a.length >= 3 && b.length >= 3 && (a.indexOf(b) === 0 || b.indexOf(a) === 0))); }
-    fetch(SUPA + '/rest/v1/rpc/www_team_roster', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: '{}' })
+    var NAMES = fr
+      ? { opsmtl: 'Opérations, Montréal', progdev: 'Développement des programmes', opsto: 'Toronto', marketing: 'Marketing et contenu', fundraising: 'Collecte de fonds et événements', hr: 'Ressources humaines' }
+      : { opsmtl: 'Operations, Montreal', progdev: 'Program development', opsto: 'Toronto', marketing: 'Marketing and content', fundraising: 'Fundraising and events', hr: 'Human resources' };
+    function low(t) { return String(t || '').trim().toLowerCase(); }
+    function all(q, el) { return Array.prototype.slice.call((el || sec).querySelectorAll(q)); }
+    /* A Hub title as a reader should see it: no "(aka ...)", one language of a bilingual title, no slashes. */
+    function tidy(x) {
+      var t = String(x.title || ''), two = t.split(' - ');
+      if (two.length === 2 && two[1].indexOf('·') > 0) t = two[fr ? 1 : 0]; else if (fr) t = String(x.title_fr || '');
+      return t.replace(/\s*\((?:aka|reports to)[^)]*\)/gi, '').replace(/\s+\/\s+/g, ', ').replace(/\s+[+&]\s+/g, fr ? ' et ' : ' and ').trim();
+    }
+    function setTitle(li, x) {
+      if (li.hasAttribute('data-title') && li.getAttribute('data-title') === String(x.title || '')) return;
+      var box = li.querySelector('.nm').parentNode, rl = box.querySelector(':scope > .rl'), t = tidy(x);
+      if (!t) { if (rl) box.removeChild(rl); return; }
+      if (!rl) { rl = document.createElement('p'); rl.className = 'rl'; box.insertBefore(rl, box.querySelector(':scope > .nm').nextSibling); }
+      rl.textContent = t;
+    }
+    function card(x) {
+      var li = document.createElement('li'), img = document.createElement('img'), box = document.createElement('div'), nm = document.createElement('p');
+      img.className = 'face'; img.alt = ''; img.width = 96; img.height = 96; img.decoding = 'async';
+      img.src = OK.test(x.photo || '') ? x.photo : '/assets/face-logo.svg';
+      nm.className = 'nm'; nm.textContent = String(x.first_name).trim();
+      li.setAttribute('data-who', low(x.first_name)); box.appendChild(nm); li.appendChild(img); li.appendChild(box);
+      return li;
+    }
+    function leadOf(ul) { var li = ul.closest('li[data-who]'); return li ? li.getAttribute('data-who') : ''; }
+    /* The list a person belongs in: their team under their co-executive director, made in that director's card if it is new. */
+    function listFor(x) {
+      var uls = all('ul.team[data-team]').filter(function (u) { return u.getAttribute('data-team') === x.team; }), lead = low(x.lead);
+      var hit = uls.filter(function (u) { return leadOf(u) === lead; })[0]; if (hit) return hit;
+      var box = lead && all('li[data-who] > details.tm > .tm-in').filter(function (b) { return leadOf(b) === lead; })[0];
+      if (!box || !NAMES[x.team]) return uls[0] || null;
+      var h = document.createElement('h4'), ul = document.createElement('ul');
+      h.textContent = NAMES[x.team]; ul.className = 'team mini'; ul.setAttribute('data-team', x.team);
+      box.appendChild(h); box.appendChild(ul); return ul;
+    }
+    fetch(SUPA + '/rest/v1/rpc/www_team_chart', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Accept: 'application/json' }, body: '{}' })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (rows) {
-        if (!rows || rows.length < 10) return;
-        var leaders = Array.prototype.map.call(document.querySelectorAll('ul.team.lead > li > div > .nm'), function (n) { return first(n.textContent); });
-        Array.prototype.forEach.call(uls, function (ul) {
-          var mine = rows.filter(function (x) { return x && x.team === ul.getAttribute('data-team') && x.first_name; }), used = [];
-          Array.prototype.forEach.call(ul.children, function (li) {
-            var nm = li.querySelector('.nm'); if (!nm) return;
-            var a = first(nm.textContent), hit = -1;
-            mine.forEach(function (x, i) { if (hit < 0 && used.indexOf(i) < 0 && same(a, first(x.first_name))) hit = i; });
-            if (hit < 0) li.hidden = true; else used.push(hit);
-          });
-          mine.forEach(function (x, i) {
-            if (used.indexOf(i) >= 0) return;
-            var f = first(x.first_name); if (leaders.some(function (l) { return same(l, f); })) return;
-            var li = document.createElement('li'), img = document.createElement('img'), box = document.createElement('div'), nm = document.createElement('p');
-            img.className = 'face'; img.alt = ''; img.width = 96; img.height = 96; img.decoding = 'async';
-            img.src = OK.test(x.photo || '') ? x.photo : '/assets/face-logo.svg';
-            nm.className = 'nm'; nm.textContent = String(x.first_name).trim(); box.appendChild(nm);
-            if (!fr && x.title) { var rl = document.createElement('p'); rl.className = 'rl'; rl.textContent = String(x.title); box.appendChild(rl); }
-            li.appendChild(img); li.appendChild(box); ul.appendChild(li);
-          });
+        rows = (rows || []).filter(function (x) { return x && x.team && x.first_name; });
+        if (rows.length < 10) return;
+        var pool = all('ul.team[data-team] > li[data-who]'), seen = [];
+        function take(x, ul) {
+          var same = pool.filter(function (li) { return seen.indexOf(li) < 0 && li.getAttribute('data-who') === low(x.first_name); });
+          return same.filter(function (li) { return li.parentNode === ul; })[0] || (x.team === 'board' ? null : same.filter(function (li) { return li.parentNode.getAttribute('data-team') !== 'board'; })[0]);
+        }
+        rows.forEach(function (x) {
+          if (x.team === 'exec') {
+            all('ul.team.lead > li[data-who]').forEach(function (li) { if (li.getAttribute('data-who') === low(x.first_name) && li.querySelector('details.tm')) setTitle(li, x); });
+            return;
+          }
+          var ul = listFor(x); if (!ul) return;
+          var li = take(x, ul), here = li && li.parentNode === ul;
+          if (!li) li = card(x);
+          seen.push(li); li.hidden = false; setTitle(li, x);
+          /* the chart's order, except the board, which keeps the page's */
+          if (x.team !== 'board' || !here) ul.appendChild(li);
         });
-        Array.prototype.forEach.call(document.querySelectorAll('details.tm'), function (d) {
-          var n = d.querySelectorAll('ul.team[data-team] > li:not([hidden])').length, out = d.querySelector('.tm-n');
-          if (out && n) out.textContent = n + (fr ? (n === 1 ? ' personne' : ' personnes') : (n === 1 ? ' person' : ' people'));
+        pool.forEach(function (li) { if (seen.indexOf(li) < 0) li.hidden = true; });
+        all('ul.team[data-team]').forEach(function (ul) {
+          var none = !ul.querySelector(':scope > li:not([hidden])'), h = ul.previousElementSibling;
+          ul.hidden = none; if (h && /^H[34]$/.test(h.tagName)) h.hidden = none;
+        });
+        all('details.tm').forEach(function (d) {
+          var n = all('ul.team[data-team] > li:not([hidden])', d).length, out = d.querySelector('.tm-n');
+          if (out) out.textContent = n + (fr ? (n === 1 ? ' personne' : ' personnes') : (n === 1 ? ' person' : ' people'));
+          d.hidden = !n;
         });
       }).catch(function () { /* the page's own lists stay */ });
   })();
