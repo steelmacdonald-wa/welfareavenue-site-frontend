@@ -1,26 +1,28 @@
-/* Welfare Avenue website: Google Analytics, Microsoft Clarity and the Meta pixel, only with the visitor's permission (Quebec Law 25).
-   Nothing is sent to Google, Microsoft or Meta and no cookie of theirs is set until the visitor chooses.
-   Two separate permissions: "Analytics only" (Google Analytics and Clarity) and "Accept all" (those plus the Meta pixel,
-   which measures which of our Meta ads lead to gifts and sign-ups). The choice is kept in this browser
-   (wa_consent = all, yes for analytics only, or no). Any element with data-wa-consent-open
-   (the privacy pages have one) shows the banner again so people can change their mind. */
+/* Welfare Avenue website: Google Analytics, Microsoft Clarity, the Meta pixel and the Google Ads tag.
+   Since 19/12/26 they load for every visitor from the first page, with no banner on arrival.
+   The choice is still kept in this browser (wa_consent = all, yes for analytics only, or no) and anyone can change it:
+   any element with data-wa-consent-open (the privacy pages have one) shows the panel, where Decline turns everything
+   off on this device and Analytics only keeps Google Analytics and Clarity without the Meta pixel and the Google Ads tag. */
 (function () {
   'use strict';
   var ID = 'G-J4RXM9WJSW';
+  /* Google Ads (the Ad Grant account, Steel 19/12/26): measures which search ads lead to a gift on the Hub's donation page.
+     Conversion measurement only: ads personalisation stays denied, so Google builds no remarketing list from it. */
+  var GADS = 'AW-11436485356';
   /* Microsoft Clarity (heat maps and visit recordings, Steel 10/11/26): its project id, empty until the project exists. */
   var CLARITY = 'zbcoohovt6';
   /* Meta pixel (Steel 11/11/26, for the gift drive and One Bag Challenge ads): its id from Meta Events Manager.
-     Empty means the pixel stays off. It loads only for visitors who press Accept all, and never receives names, emails or phone numbers. */
+     Empty means the pixel stays off. It loads for every visitor unless they chose Decline or Analytics only, and never receives names, emails or phone numbers. */
   var PIXEL = '1871923090651607';
   var KEY = 'wa_consent';
   var FR = (document.documentElement.lang || '').toLowerCase().indexOf('fr') === 0;
   var T = FR ? {
     label: 'Témoins',
-    text: 'Nous aimerions utiliser les témoins de Google Analytics et de Microsoft Clarity pour compter les visites et voir comment nos pages sont utilisées (clics et défilement). Avec « Tout accepter », le pixel de Meta mesure aussi quelles publicités de Welfare Avenue sur Facebook et Instagram mènent à des dons. Nous ne vendons jamais vos données.',
+    text: 'Nous utilisons les témoins de Google Analytics et de Microsoft Clarity pour compter les visites et voir comment nos pages sont utilisées (clics et défilement). Le pixel de Meta et la balise Google Ads mesurent aussi quelles publicités de Welfare Avenue mènent à des dons. Vous pouvez les désactiver ici. Nous ne vendons jamais vos données.',
     more: 'Confidentialité', href: '/fr/confidentialite/', yes: 'Tout accepter', some: 'Statistiques seulement', no: 'Refuser'
   } : {
     label: 'Cookies',
-    text: 'We would like to use cookies from Google Analytics and Microsoft Clarity to count visits and see how people use our pages (clicks and scrolling). With Accept all, the Meta pixel also measures which Welfare Avenue ads on Facebook and Instagram lead to gifts. We never sell your data.',
+    text: 'We use cookies from Google Analytics and Microsoft Clarity to count visits and see how people use our pages (clicks and scrolling). The Meta pixel and the Google Ads tag also measure which Welfare Avenue ads lead to gifts. You can turn them off here. We never sell your data.',
     more: 'Privacy', href: '/privacy/', yes: 'Accept all', some: 'Analytics only', no: 'Decline'
   };
 
@@ -30,19 +32,29 @@
   var loaded = false, adsOn = false;
   function load(ads) {
     if (ads) meta();
-    if (loaded) return;
+    if (loaded) { if (ads) gads(); return; }
     loaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
     window.gtag('js', new Date());
     window.gtag('config', ID);
+    if (ads) gads();
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(s);
     track();
     clarity();
+  }
+  /* The Google Ads tag: keeps the ad click id in a first-party cookie on welfareavenue.com, which the Hub's donation page
+     (hub.welfareavenue.com/give) reads when it reports a completed gift. Once per page. */
+  var gadsOn = false;
+  function gads() {
+    if (!GADS || gadsOn) return;
+    gadsOn = true;
+    window.gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted' });
+    window.gtag('config', GADS);
   }
   /* The Meta pixel: page views, plus the conversions below (Donate, InitiateCheckout, Lead, CompleteRegistration). */
   function meta() {
@@ -208,7 +220,7 @@
     var host = location.hostname.replace(/^www\./, '');
     document.cookie.split(';').forEach(function (c) {
       var name = c.split('=')[0].trim();
-      if (!/^(_ga|_clck|_clsk|CLID|ANONCHK|MR|MUID|SM|_fbp|_fbc)$|^_ga/.test(name)) return;
+      if (!/^(_ga|_clck|_clsk|CLID|ANONCHK|MR|MUID|SM|_fbp|_fbc)$|^_ga|^_gcl/.test(name)) return;
       ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
         document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
       });
@@ -259,9 +271,8 @@
 
   function start() {
     var c = get();
-    if (c === 'all') load(true);
-    else if (c === 'yes') load(false);
-    else if (c !== 'no') show();
+    if (c === 'yes') load(false);
+    else if (c !== 'no') load(true); /* no stored choice: everything is on */
     document.addEventListener('click', function (e) {
       var t = e.target && e.target.closest ? e.target.closest('[data-wa-consent-open]') : null;
       if (!t) return;
