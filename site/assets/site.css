@@ -246,18 +246,6 @@ section{position:relative}
 .givebox .facts li::before{content:'';flex:none;width:8px;height:8px;background:var(--gold);transform:translateY(-2px)}
 .givebox .btn{width:100%}
 .givebox .fine{margin:16px 0 0}
-/* Year-end giving page: gift amounts as cards */
-.tiers{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:20px}
-@media (min-width:640px){.tiers{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1080px){.tiers{grid-template-columns:repeat(4,1fr)}}
-.tier{background:var(--white);border:1px solid var(--line);padding:30px 26px 26px;display:flex;flex-direction:column}
-.tier-amt{margin:0;font-family:var(--hf);font-weight:600;font-size:clamp(40px,4vw,52px);line-height:1;color:var(--green)}
-.tier h3{font-size:22px;margin:14px 0 8px}
-.tier p:not(.tier-amt){font-size:15.5px;line-height:1.55;margin:0 0 24px}
-.tier .btn{margin-top:auto;width:100%}
-.tier-top{background:var(--green);border-color:var(--green);color:var(--white)}
-.tier-top .tier-amt{color:var(--gold)}
-.tier-top h3{color:var(--white)}
 
 /* Quote */
 .quote{margin:0;max-width:52em}

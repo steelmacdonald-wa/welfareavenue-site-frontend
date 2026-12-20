@@ -1,0 +1,106 @@
+/* Welfare Avenue website: the year-end giving page (/year-end/ and /fr/fin-d-annee/).
+   A scroll-driven story built like the Holiday Gift Basket Drive page, with the same engine (assets/scrollcraft.js and
+   assets/scrollcraft.css) and the same story styles (assets/story.css, the gs- classes). This file only adds what is new
+   here: the photo hero, the table that gets set as you scroll, the rail of our eight charitable activities, the 2025
+   figures and the closing ask. Every class starts with ye- so nothing here touches the rest of the site.
+   Colours are the site's brand variables. assets/yearend.js drives the table. */
+
+/* ------------------------------------------------------ 1 · the hero -- */
+.ye-hero .sc-stage{background:var(--green)}
+.ye-plane{position:absolute;inset:0;will-change:transform;transform:scale(calc(1.04 + var(--sc-p,0)*.1)) translateY(calc(var(--sc-p,0)*-2%));transform-origin:50% 70%}
+.ye-plane img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 58%;display:block}
+.ye-hero .gs-headline h1{font-size:clamp(56px,8vw,140px)}
+.ye-hero .gs-headline .btns{justify-content:center;margin-top:clamp(18px,3vh,30px)}
+.ye-hero .gs-tint{background:linear-gradient(180deg,color-mix(in srgb,var(--green) 82%,transparent) 0%,color-mix(in srgb,var(--green) 62%,transparent) 42%,color-mix(in srgb,var(--green) 12%,transparent) 72%,color-mix(in srgb,var(--green) 30%,transparent) 100%)}
+
+/* ----------------------------------- 2 · the table that gets set (acts) -- */
+.ye-table{width:100%;max-width:34rem;margin-inline:auto}
+.ye-table .gs-wa-over{margin-bottom:14px}
+.ye-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(20px,4vh,34px)}
+.ye-chip{appearance:none;cursor:pointer;font:500 clamp(22px,2vw,30px)/1 var(--hf);letter-spacing:.3px;color:var(--cream);background:transparent;
+      border:2px solid color-mix(in oklab,var(--cream) 40%,transparent);border-radius:999px;padding:10px 20px;min-height:48px;
+      transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.ye-chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--green)}
+.ye-chip:active{transform:scale(.97)}
+.ye-chip:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.ye-chip:not([aria-pressed="true"]):hover{border-color:var(--cream)}}
+.ye-plates{display:grid;grid-template-columns:repeat(var(--ye-cols,10),minmax(0,1fr));gap:var(--ye-gap,8px);width:var(--ye-w,100%);max-width:100%;min-height:40px}
+.ye-plate{position:relative;aspect-ratio:1/1;border-radius:50%;border:2px solid color-mix(in oklab,var(--cream) 46%,transparent);
+       opacity:0;transform:scale(.9);
+       transition:opacity .35s ease var(--ye-d,0ms),transform .35s cubic-bezier(.23,1,.32,1) var(--ye-d,0ms)}
+.ye-plate::before{content:"";position:absolute;inset:14%;border-radius:50%;background:var(--gold);opacity:0;transform:scale(.6);
+               transition:opacity .3s ease var(--ye-d,0ms),transform .3s cubic-bezier(.23,1,.32,1) var(--ye-d,0ms)}
+.ye-plate::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--cream);opacity:0;
+              transition:opacity .3s ease var(--ye-d,0ms)}
+.ye-plate b{position:absolute;inset:36%;border-radius:50%;background:var(--green);opacity:0;transform:scale(.5);
+         transition:opacity .25s ease var(--ye-d,0ms),transform .25s cubic-bezier(.23,1,.32,1) var(--ye-d,0ms)}
+.ye-table:not([data-stage="0"]) .ye-plate{opacity:1;transform:none}
+.ye-table:is([data-stage="2"],[data-stage="3"],[data-stage="4"]) .ye-plate::before{opacity:1;transform:none}
+.ye-table:is([data-stage="3"],[data-stage="4"]) .ye-plate::after{opacity:1}
+.ye-table[data-stage="4"] .ye-plate b{opacity:1;transform:none}
+.ye-caps{margin-top:clamp(18px,3.4vh,30px);min-height:5.2em}
+.ye-caps ol{list-style:none;margin:0;padding:0;display:none}
+.ye-table[data-amt="75"] ol[data-ye-caps="75"],.ye-table[data-amt="250"] ol[data-ye-caps="250"],.ye-table[data-amt="1000"] ol[data-ye-caps="1000"]{display:block}
+.ye-caps li{display:none;font-family:var(--hf);font-weight:500;line-height:1;font-size:clamp(30px,3vw,48px);color:var(--cream);text-wrap:balance}
+.ye-caps li span{display:block;font:400 clamp(15px,1.15vw,18px)/1.5 var(--bf);color:var(--sc-ink-soft);margin-top:10px;max-width:26rem}
+.ye-table[data-stage="1"] .ye-caps li:nth-child(1),.ye-table[data-stage="2"] .ye-caps li:nth-child(2),
+.ye-table[data-stage="3"] .ye-caps li:nth-child(3),.ye-table[data-stage="4"] .ye-caps li:nth-child(4){display:block}
+.ye-table[data-stage="4"] .ye-caps li:nth-child(4){color:var(--gold)}
+.ye-stop--intro{padding-bottom:clamp(2rem,6vh,4rem)}
+.ye-journey .gs-photo img{aspect-ratio:4/3;object-fit:cover}
+.ye-journey .gs-photo--tall img{aspect-ratio:4/5;object-position:50% 30%}
+
+/* --------------------------------- 3 · our eight activities (the rail) -- */
+.ye-eight .sc-stage{display:flex;align-items:center;background:var(--green)}
+.ye-rail{display:flex;align-items:stretch;gap:clamp(14px,1.6vw,24px);padding-inline:var(--sc-gutter);will-change:transform}
+.ye-rail__lead{flex:none;width:clamp(17rem,30vw,26rem);align-self:center;padding-right:clamp(8px,2vw,32px)}
+.ye-rail__lead h2{font-size:clamp(44px,5vw,84px)}
+.ye-rail__lead p{margin-top:1.1rem}
+.ye-act{flex:none;width:clamp(15rem,22vw,20rem);margin:0;display:flex;flex-direction:column}
+.ye-act img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.ye-act figcaption{font-family:var(--hf);font-weight:500;font-size:clamp(22px,1.8vw,28px);line-height:1.05;color:var(--cream);margin-top:14px;text-wrap:balance}
+.ye-rail__end{flex:none;width:clamp(15rem,24vw,22rem);align-self:center;padding-left:clamp(8px,2vw,32px)}
+.ye-rail__end p{font-family:var(--hf);font-weight:500;font-size:clamp(30px,3vw,48px);line-height:1;color:var(--cream);margin:0;text-wrap:balance}
+
+/* ------------------------------------------------- 4 · 2025 in figures -- */
+.ye-year{padding-block:clamp(4rem,12vh,8rem)}
+.ye-year__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;max-width:82rem;margin-inline:auto;padding-inline:var(--sc-gutter)}
+.ye-year h2{font-size:clamp(44px,5vw,84px)}
+.ye-figs{list-style:none;margin:clamp(1.6rem,4vh,2.6rem) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vh,30px) clamp(16px,3vw,40px)}
+.ye-figs b{display:block;font-family:var(--hf);font-weight:500;font-size:clamp(44px,4.6vw,76px);line-height:.95;color:var(--gold)}
+.ye-figs span{display:block;font-size:15.5px;line-height:1.45;color:var(--sc-ink-soft);margin-top:6px}
+.ye-report{margin:0}
+.ye-report a{display:block}
+.ye-report img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 30px 60px -34px color-mix(in srgb,var(--ink) 75%,transparent)}
+.ye-report figcaption{font-size:14px;line-height:1.5;color:var(--sc-ink-soft);margin-top:12px}
+.ye-next{margin-top:clamp(1.4rem,3.4vh,2.2rem) !important}
+
+/* ----------------------------------------------------- 5 · the ask -- */
+.ye-close .gs-gifted>img{object-position:50% 40%}
+.ye-gives{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0}
+.ye[data-amt] .ye-give{display:none}
+.ye[data-amt="75"] .ye-give[data-ye-for="75"],.ye[data-amt="250"] .ye-give[data-ye-for="250"],.ye[data-amt="1000"] .ye-give[data-ye-for="1000"]{display:inline-flex}
+
+/* --------------------------------------------------------------- phone -- */
+@media (max-width:760px){
+  .ye-hero .gs-headline h1{font-size:clamp(44px,13vw,76px)}
+  .ye-plane img{object-position:58% 60%}
+  .ye-run{padding:76px 18px 18px !important}
+  .ye-table .gs-wa-over{margin-bottom:8px}
+  .ye-chips{gap:8px;margin-bottom:12px}
+  .ye-chip{font-size:20px;padding:8px 16px;min-height:44px}
+  .ye-plates{--ye-gap:4px}
+  .ye-caps{margin-top:10px;min-height:0}
+  .ye-caps li{font-size:24px}
+  .ye-caps li span{display:none}
+  .ye-rail__lead{width:78vw}
+  .ye-act{width:64vw}
+  .ye-rail__end{width:70vw}
+  .ye-year__grid{grid-template-columns:1fr}
+}
+
+/* -------------------------------------------------- motion off: one still -- */
+@media (prefers-reduced-motion:reduce){
+  .ye-plane{transform:none !important}
+  .ye-plate,.ye-plate::before,.ye-plate::after,.ye-plate b,.ye-chip{transition-duration:.01s;transition-delay:0s}
+}
